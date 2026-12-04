@@ -3,7 +3,7 @@
 import { defineConfig } from '@atssr/cli';
 
 export default defineConfig({
-  title: "My App",
+  title: "Bekat",
   description: "My App — a fast, secure web app built with ATLAS SSR.",
   tailwind: true,
 })
