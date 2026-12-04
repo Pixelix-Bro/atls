@@ -2,11 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
     "api/atssr.js": {
-      "includeFiles": [
-        ".atssr/**",
-        "public/**",
-        "atls.config.mjs"
-      ]
+      "includeFiles": ".atssr/**,public/**,atls.config.mjs"
     }
   },
   "rewrites": [
