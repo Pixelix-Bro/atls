@@ -1,0 +1,33 @@
+<script>
+const tips = [
+  { icon: '◷', title: 'Qachon borgan yaxshi?', text: 'Bahor va kuzda havo sayr uchun mo‘tadil. Yozning kunduzgi issig‘ida yopiq joylar va soyani rejalashtiring.' },
+  { icon: '⌖', title: 'Qanday yuriladi?', text: 'Markazdagi obidalar orasida piyoda yurish qulay. Rasadxona va Konigilga taksi yoki oldindan kelishilgan transport oling.' },
+  { icon: '◈', title: 'Nimalarni yodda tutish kerak?', text: 'Naqd so‘m olib yuring, suv va qulay oyoq kiyim oling. Chipta, ish vaqti hamda namoz vaqtlarini joyida tekshiring.' },
+]
+</script>
+
+<template>
+  <section class="mx-auto max-w-7xl px-5 py-20 md:px-12 md:py-28">
+    <div class="mb-12 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+      <div>
+        <p class="mb-4 text-[10px] font-bold tracking-[.2em] text-muted">YO‘LGA CHIQISHDAN OLDIN</p>
+        <h2 class="font-editorial text-4xl font-medium leading-tight md:text-6xl">
+          Mayda, ammo<br />
+          <em class="text-green">muhim.</em>
+        </h2>
+      </div>
+      <p class="max-w-sm text-sm leading-7 text-muted">
+        Yaxshi sayohat ko‘pincha oldindan bilib qo‘yilgan kichik narsalardan boshlanadi.
+      </p>
+    </div>
+    <div class="grid gap-8 md:grid-cols-3">
+      <for each="tip in tips" key="tip.title">
+        <div class="border-t border-ink/20 pt-5">
+          <span class="text-2xl text-green">{{ tip.icon }}</span>
+          <h3 class="mt-4 font-editorial text-xl">{{ tip.title }}</h3>
+          <p class="mt-2 text-xs leading-6 text-muted">{{ tip.text }}</p>
+        </div>
+      </for>
+    </div>
+  </section>
+</template>

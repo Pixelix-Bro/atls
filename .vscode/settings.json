@@ -1,0 +1,6 @@
+{
+  "[atls]": {
+    "editor.defaultFormatter": "atssr.atls",
+    "editor.formatOnSave": true
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "my-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "atssr dev",
+    "build": "atssr build",
+    "start": "atssr start",
+    "format": "atssr format",
+    "doctor": "atssr doctor"
+  },
+  "dependencies": {
+    "@atssr/cache": "^0.1.0",
+    "@atssr/cli": "^0.1.0",
+    "@atssr/core": "^0.1.0",
+    "@atssr/runtime": "^0.1.0",
+    "@atssr/server": "^0.1.0",
+    "pg": "^8.13.0",
+    "sharp": "^0.34.0"
+  },
+  "devDependencies": {
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,44 @@
+<script>
+const schedule = [
+  { time: '08:30', title: 'Registon va Go‘ri Amir', text: 'Maydonni ertalabki sokinlikda aylaning, so‘ng maqbaraga piyoda o‘ting.' },
+  { time: '11:30', title: 'Bibixonim va Siyob bozori', text: 'Masjidni tomosha qiling, bozorda patir va meva bilan tushlik qiling.' },
+  { time: '14:00', title: 'Shohi Zinda va Afrosiyob', text: 'Majmuadagi zinapoyalarga vaqt ajrating, muzeyda qadimgi shaharni yangidan taning.' },
+  { time: '16:30', title: 'Ulug‘bek rasadxonasi', text: 'Shahar markazidan taksida borib, olimlar izidan yulduzlar tarixini o‘rganing.' },
+  { time: '18:30', title: 'Konigil yoki Boqiy shahar', text: 'Birini tanlang: tirik hunarmandchilik yoki kechki sayr va mahalliy taom.' },
+]
+</script>
+
+<template>
+  <section class="bg-green px-5 py-20 text-white md:px-[10%] md:py-28" id="marshrut">
+    <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.8fr_1.1fr] lg:gap-[13%]">
+      <div>
+        <p class="mb-5 text-[10px] font-bold tracking-[.2em] text-lime">BIR KUNLIK REJA</p>
+        <h2 class="font-editorial text-5xl font-medium leading-tight md:text-6xl">
+          Shoshilmasdan<br />
+          <em class="text-lime">bir kun.</em>
+        </h2>
+        <p class="mt-5 max-w-sm text-sm leading-7 text-white/70">
+          Markazdan boshlang, bozor hidlarida tanaffus qiling va kunni hunarmandlar orasida yakunlang.
+        </p>
+        <a
+          class="mt-6 inline-flex items-center gap-6 border border-white/40 px-4 py-3 text-xs"
+          href="#savollar"
+        >
+          Sayohat bo‘yicha savollar <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <div>
+        <for each="stop in schedule" key="stop.time">
+          <div class="grid grid-cols-[52px_12px_1fr] gap-4 pb-8">
+            <span class="pt-1 text-[10px] font-semibold text-lime">{{ stop.time }}</span>
+            <span class="mt-1 size-2 rounded-full border-2 border-lime"></span>
+            <div class="border-l border-white/20 pb-1 pl-4">
+              <h3 class="font-editorial text-lg">{{ stop.title }}</h3>
+              <p class="mt-2 max-w-md text-xs leading-6 text-white/65">{{ stop.text }}</p>
+            </div>
+          </div>
+        </for>
+      </div>
+    </div>
+  </section>
+</template>

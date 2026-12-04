@@ -1,0 +1,27 @@
+<script>
+import { HttpError } from '@atssr/server'
+import guides from '../../data/guides.js'
+import SiteHeader from '../../components/SiteHeader.atls'
+import GuideDetail from '../../components/GuideDetail.atls'
+import SiteFooter from '../../components/SiteFooter.atls'
+
+export function entries() {
+  return guides.map(guide => ({ slug: guide.slug }))
+}
+
+export async function load({ params }) {
+  const article = guides.find(guide => guide.slug === params.slug)
+  if (!article) throw new HttpError(404, 'Maqola topilmadi')
+  return { title: `${article.title} — Sayohatnoma`, description: article.summary, article }
+}
+
+const props = defineProps()
+</script>
+
+<template>
+  <div class="min-h-screen bg-paper font-body text-ink" id="bosh">
+    <SiteHeader />
+    <GuideDetail :article="props.data.article" />
+    <SiteFooter />
+  </div>
+</template>

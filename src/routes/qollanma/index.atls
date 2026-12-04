@@ -1,0 +1,60 @@
+<script>
+import guides from '../../data/guides.js'
+import SiteHeader from '../../components/SiteHeader.atls'
+import SiteFooter from '../../components/SiteFooter.atls'
+</script>
+
+<config>
+{
+  "title": "Sayohat qo‘llanmasi — Samarqand",
+  "description": "Samarqand tarixi, taomlari, transporti va marshrutlari bo‘yicha amaliy sayohat qo‘llanmasi."
+}
+</config>
+
+<template>
+  <div class="min-h-screen bg-paper font-body text-ink" id="bosh">
+    <SiteHeader />
+    <main>
+      <section class="relative isolate flex min-h-[420px] items-end overflow-hidden bg-green px-5 pb-12 pt-24 text-white md:min-h-[500px] md:px-10 md:pb-16 xl:px-16">
+        <div class="absolute inset-0 -z-10 opacity-40">
+          <Image src="https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1800&q=85" alt="Samarqanddagi tarixiy maqbaralar" width="1800" height="1000" fill priority sizes="100vw" />
+        </div>
+        <div class="absolute inset-0 -z-10 bg-gradient-to-r from-ink/90 via-ink/65 to-green/30"></div>
+        <div class="mx-auto w-full max-w-[1280px]">
+          <p class="mb-5 text-[10px] font-bold tracking-[.2em] text-lime">SAYOHATINGIZ UCHUN</p>
+          <h1 class="max-w-3xl font-editorial text-5xl font-medium leading-[1.05] md:text-7xl">Shaharni bilib,<br /><em class="text-lime">chuqurroq his qiling.</em></h1>
+          <p class="mt-5 max-w-xl text-sm leading-7 text-white/80">Tarix, taom, transport va kunlik reja haqida kerakli ma’lumotlar bir joyda.</p>
+        </div>
+      </section>
+      <section class="mx-auto max-w-[1280px] px-5 py-14 md:px-10 md:py-20 xl:px-16">
+        <div class="mb-8 flex flex-wrap items-end justify-between gap-5">
+          <div><p class="mb-3 text-[9px] font-bold tracking-[.18em] text-muted">AMALIY HIKOYALAR</p><h2 class="font-editorial text-3xl font-medium md:text-4xl">Safaringizga tayyorlaning</h2></div>
+          <span class="text-xs text-muted">06 mavzu · doimiy qo‘llanma</span>
+        </div>
+        <div class="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          <for each="guide, index in guides" key="guide.slug">
+            <article class="group min-w-0">
+              <a class="relative block h-56 overflow-hidden bg-green/10" :href="'/qollanma/' + guide.slug" :aria-label="guide.title">
+                <Image :src="guide.image" :alt="guide.alt" width="1000" height="700" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
+                <span class="absolute left-3 top-3 bg-paper px-3 py-2 text-[9px] font-bold tracking-widest text-green">0{{ index + 1 }}</span>
+              </a>
+              <div class="pt-4">
+                <p class="text-[9px] font-bold tracking-[.16em] text-green">{{ guide.category }}</p>
+                <h3 class="mt-2 font-editorial text-xl font-medium leading-snug"><a class="group-hover:text-green" :href="'/qollanma/' + guide.slug">{{ guide.title }}</a></h3>
+                <p class="mt-2 text-xs leading-6 text-muted">{{ guide.summary }}</p>
+                <a class="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-green" :href="'/qollanma/' + guide.slug">Maqolani o‘qish <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+          </for>
+        </div>
+      </section>
+      <section class="bg-[#e9ebe4] px-5 py-14 md:px-10 md:py-16 xl:px-16">
+        <div class="mx-auto flex max-w-[1280px] flex-col justify-between gap-6 sm:flex-row sm:items-center">
+          <div><p class="mb-3 text-[9px] font-bold tracking-[.18em] text-muted">SHAHAR BO‘YLAB</p><h2 class="font-editorial text-3xl font-medium">Avval manzillarni tanlang</h2></div>
+          <a class="inline-flex w-fit items-center gap-8 border border-green px-5 py-3 text-xs font-semibold text-green transition hover:bg-green hover:text-white" href="/#bekatlar">10 ta manzilni ko‘rish <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </main>
+    <SiteFooter />
+  </div>
+</template>

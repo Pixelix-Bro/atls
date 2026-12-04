@@ -1,0 +1,37 @@
+<script>
+const questions = [
+  { question: 'Samarqandni bir kunda ko‘rib ulguramanmi?', answer: 'Markazdagi asosiy obidalarni bir kunda ko‘rish mumkin, ammo 10 bekatning barchasini shoshilmay aylanmoqchi bo‘lsangiz, kamida ikki kun ajrating. Marshrutdagi oxirgi bekatlardan birini tanlang.' },
+  { question: 'Toshkentdan Samarqandga qanday boraman?', answer: 'Tezyurar poyezdlar va oddiy poyezdlar qatnaydi. Jadval hamda chiptalarni O‘zbekiston temir yo‘llarining rasmiy kanallaridan tekshirib, oldindan band qiling.' },
+  { question: 'Obidalarga kirish bepulmi?', answer: 'Ko‘plab tarixiy majmualarga kirish chiptali. Narx va ish vaqti mavsum hamda qoidalarga qarab o‘zgarishi mumkin — tashrif kunida rasmiy kassadan aniqlashtiring.' },
+  { question: 'Mahalliy transportdan foydalanish osonmi?', answer: 'Shahar markazida taksi va jamoat transporti bor. Narxni safar oldidan kelishib oling yoki ilovadagi yakuniy summani tekshiring. Markaziy obidalar orasiga piyoda borish ko‘pincha maroqliroq.' },
+  { question: 'Qanday kiyinish tavsiya etiladi?', answer: 'Yozda yengil, nafas oladigan kiyim va bosh kiyim tanlang. Masjid va ziyoratgohlarda yelka hamda tizzani yopadigan, kamtarona kiyim kiyish ma’qul.' },
+  { question: 'Samarqanddan qanday sovg‘a olsam bo‘ladi?', answer: 'Samarqand qog‘ozi, kashtachilik, kulolchilik va mahalliy shirinliklar yaxshi esdalik bo‘ladi. Hunarmandchilik buyumlarida ustaning ishini va mahsulot kelib chiqishini so‘rab ko‘ring.' },
+]
+</script>
+
+<template>
+  <section class="bg-[#e8ebe3] px-5 py-20 md:px-[10%] md:py-28" id="savollar">
+    <div class="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[.8fr_1.15fr] lg:gap-[12%]">
+      <div>
+        <p class="mb-4 text-[10px] font-bold tracking-[.2em] text-green">KO‘P SO‘RALADI</p>
+        <h2 class="font-editorial text-5xl font-medium leading-tight md:text-6xl">
+          Yo‘lga oid<br />
+          <em class="text-green">savollar.</em>
+        </h2>
+        <p class="mt-5 max-w-sm text-sm leading-7 text-muted">
+          Rejani tuzishda kerak bo‘ladigan qisqa javoblar.
+        </p>
+      </div>
+      <div>
+        <for each="item in questions" key="item.question">
+          <details class="border-t border-ink/15 open:pb-4">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-5 py-5 font-editorial text-base">
+              {{ item.question }}<span class="text-xl text-green">＋</span>
+            </summary>
+            <p class="max-w-xl pb-1 pr-8 text-xs leading-6 text-muted">{{ item.answer }}</p>
+          </details>
+        </for>
+      </div>
+    </div>
+  </section>
+</template>

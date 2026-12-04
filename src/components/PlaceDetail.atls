@@ -1,0 +1,61 @@
+<script>
+const props = defineProps()
+</script>
+
+<template>
+  <section class="scroll-mt-24 px-5 py-16 md:px-[10%] md:py-24" id="registon">
+    <div class="mx-auto max-w-7xl">
+      <div class="mb-8 flex items-center gap-2 text-[10px] font-semibold tracking-widest text-muted">
+        <a class="hover:text-green" href="/">BOSH SAHIFA</a>
+        <span>/</span>
+        <span>{{ props.place.tag }}</span>
+      </div>
+      <div class="grid gap-10 lg:grid-cols-[1.1fr_.9fr] lg:items-center lg:gap-16">
+        <div class="relative h-[320px] overflow-hidden bg-green/10 md:h-[500px]">
+          <Image
+            :src="props.place.image"
+            :alt="props.place.alt"
+            width="1200"
+            height="900"
+            fill
+            sizes="(max-width: 1024px) 100vw, 55vw"
+          />
+          <span class="absolute bottom-4 left-4 bg-paper px-3 py-2 text-[9px] font-bold tracking-widest text-green">
+            {{ props.place.tag }}
+          </span>
+        </div>
+        <div>
+          <p class="mb-4 text-[10px] font-bold tracking-[.2em] text-green">
+            {{ props.place.location }}
+          </p>
+          <h2 class="font-editorial text-4xl font-medium leading-tight md:text-6xl">
+            {{ props.place.name }}
+          </h2>
+          <p class="mt-6 text-sm leading-7 text-muted">{{ props.place.detail }}</p>
+          <div class="mt-8 grid grid-cols-2 gap-4 border-y border-ink/15 py-5">
+            <div>
+              <p class="text-[9px] font-bold tracking-widest text-muted">TASHRIF UCHUN</p>
+              <p class="mt-2 text-sm font-semibold">{{ props.place.time }}</p>
+            </div>
+            <div>
+              <p class="text-[9px] font-bold tracking-widest text-muted">MA’QUL VAQT</p>
+              <p class="mt-2 text-sm font-semibold">{{ props.place.bestTime }}</p>
+            </div>
+          </div>
+          <p class="mt-6 border-l-2 border-lime pl-4 text-sm leading-6 text-muted">
+            <b class="text-ink">Qiziqarli fakt:</b> {{ props.place.fact }}
+          </p>
+          <p class="mt-4 text-sm leading-6 text-muted">
+            <b class="text-ink">Maslahat:</b> {{ props.place.tip }}
+          </p>
+          <a
+            class="mt-8 inline-flex items-center gap-3 border border-green px-4 py-3 text-xs font-semibold text-green transition hover:bg-green hover:text-white"
+            href="/#bekatlar"
+          >
+            Barcha manzillar <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</template>

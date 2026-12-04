@@ -1,0 +1,60 @@
+<template>
+  <section class="relative isolate flex min-h-[620px] items-center overflow-hidden bg-ink text-white md:min-h-[740px]">
+    <div class="absolute inset-0 -z-10">
+      <Image
+        src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=2200&q=90"
+        alt="Samarqand me'morchiligi va qadimiy madrasa peshtog'i"
+        width="2200"
+        height="1200"
+        fill
+        priority
+        sizes="100vw"
+      />
+    </div>
+    <div class="absolute inset-0 -z-10 bg-gradient-to-r from-ink/85 via-ink/55 to-ink/10"></div>
+    <div class="mx-auto w-full max-w-7xl px-6 py-24 md:px-12">
+      <p class="mb-6 flex items-center gap-3 text-[10px] font-bold tracking-[.2em] text-white/80">
+        <span class="size-1.5 rounded-full bg-lime"></span> O‘ZBEKISTON · IPAK YO‘LI
+      </p>
+      <h1 class="max-w-3xl font-editorial text-6xl font-medium leading-[1.02] md:text-8xl">
+        Vaqt sekinlashadigan<br />
+        <em class="text-lime">Samarqand.</em>
+      </h1>
+      <p class="mt-7 max-w-lg text-sm leading-7 text-white/80">
+        Moviy koshinlar, eski shahar hidlari va ming yillik hikoyalar. Samarqand bo‘ylab 10 ta esda qolarli manzil.
+      </p>
+      <a
+        class="mt-8 inline-flex items-center gap-7 border-b border-white/60 pb-2 text-xs font-semibold"
+        href="#bekatlar"
+      >
+        Manzillarni ko‘rish <span class="text-lg" aria-hidden="true">↓</span>
+      </a>
+    </div>
+    <div class="absolute inset-x-6 bottom-6 flex justify-between text-[9px] tracking-[.15em] text-white/75 md:inset-x-[7%]">
+      <span>39°39' · 66°58'</span>
+      <span>SAMARQAND, O‘ZBEKISTON</span>
+    </div>
+    <div class="absolute bottom-16 right-[8%] hidden items-center gap-3 text-white sm:flex">
+      <strong class="font-editorial text-6xl font-medium">10</strong>
+      <span class="text-[10px] leading-4">manzil<br />bir shaharda</span>
+    </div>
+  </section>
+  <section class="mx-auto grid max-w-7xl gap-7 px-6 py-20 md:grid-cols-[1.1fr_.8fr] md:items-end md:gap-[12%] md:px-12 md:py-28">
+    <div>
+      <p class="mb-4 text-[10px] font-bold tracking-[.2em] text-muted">SHAHAR BILAN TANISHING</p>
+      <h2 class="font-editorial text-4xl font-medium leading-tight md:text-6xl">
+        Tarixni tomosha<br />qilmang. <em class="text-green">Ichiga kiring.</em>
+      </h2>
+    </div>
+    <div>
+      <p class="text-sm leading-7 text-muted">
+        Amir Temur saltanatidan qolgan ulug‘vor maydonlar, ustaxonadagi qog‘oz hidi, tandirdan yangi uzilgan non. Samarqandni eng yaxshi piyoda, shoshilmay kashf qilasiz.
+      </p>
+      <div class="my-6 h-px bg-ink/15"></div>
+      <div class="flex justify-between text-[10px] text-muted">
+        <span>01 — 10</span>
+        <span>Shahar bo‘ylab tanlangan manzillar</span>
+      </div>
+    </div>
+  </section>
+</template>

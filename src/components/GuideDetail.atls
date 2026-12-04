@@ -1,0 +1,78 @@
+<script>
+import places from '../data/places.js'
+const props = defineProps()
+const relatedPlaces = places.filter(place => props.article.related.includes(place.slug))
+</script>
+
+<template>
+  <main class="bg-paper text-ink">
+    <section class="mx-auto max-w-[1280px] px-5 pb-16 pt-9 md:px-10 md:pb-24 md:pt-14 xl:px-16">
+      <nav class="mb-7 flex items-center gap-2 text-[10px] font-semibold tracking-widest text-muted" aria-label="Yo‘l ko‘rsatkichi">
+        <a class="hover:text-green" href="/">BOSH SAHIFA</a><span>/</span>
+        <a class="hover:text-green" href="/qollanma">QO‘LLANMA</a><span>/</span>
+        <span class="truncate">{{ props.article.category }}</span>
+      </nav>
+      <div class="grid items-center gap-9 lg:grid-cols-[.9fr_1.1fr] lg:gap-16">
+        <div class="order-2 lg:order-1">
+          <p class="mb-5 text-[10px] font-bold tracking-[.2em] text-green">{{ props.article.category }}</p>
+          <h1 class="max-w-2xl font-editorial text-4xl font-medium leading-[1.1] md:text-6xl">{{ props.article.title }}</h1>
+          <p class="mt-6 max-w-xl text-sm leading-7 text-muted">{{ props.article.intro }}</p>
+          <div class="mt-7 flex flex-wrap items-center gap-4 text-[10px] font-semibold text-muted">
+            <span class="inline-flex items-center gap-2"><span class="text-green">◷</span>{{ props.article.duration }}</span>
+            <span class="size-1 rounded-full bg-lime"></span><span>SAMARQAND, O‘ZBEKISTON</span>
+          </div>
+        </div>
+        <div class="relative order-1 h-[280px] overflow-hidden bg-green/10 sm:h-[390px] lg:order-2 lg:h-[520px]">
+          <Image :src="props.article.image" :alt="props.article.alt" width="1400" height="1000" fill priority sizes="(max-width: 1024px) 100vw, 55vw" />
+          <span class="absolute bottom-4 left-4 bg-paper/95 px-3 py-2 text-[9px] font-bold tracking-widest text-green">{{ props.article.category }}</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-[#eceee7] px-5 py-14 md:px-10 md:py-20 xl:px-16">
+      <div class="mx-auto grid max-w-[1080px] gap-10 lg:grid-cols-[220px_1fr] lg:gap-20">
+        <aside class="h-fit border-l border-green/20 pl-5 lg:sticky lg:top-28">
+          <p class="mb-4 text-[9px] font-bold tracking-[.18em] text-muted">USHBU SAHIFADA</p>
+          <nav class="grid gap-3 text-xs text-ink/80" aria-label="Maqola bo‘limlari">
+            <for each="section, index in props.article.sections" key="section.title">
+              <a class="hover:text-green" :href="'#bolim-' + index">{{ section.title }}</a>
+            </for>
+          </nav>
+        </aside>
+        <article class="min-w-0">
+          <p class="mb-10 border-l-2 border-lime pl-5 font-editorial text-xl leading-8 text-ink md:text-2xl">{{ props.article.summary }}</p>
+          <for each="section, index in props.article.sections" key="section.title">
+            <section class="mb-10 border-b border-ink/10 pb-10 last:border-0" :id="'bolim-' + index">
+              <h2 class="font-editorial text-2xl font-medium md:text-3xl">{{ section.title }}</h2>
+              <p class="mt-4 text-sm leading-7 text-muted">{{ section.text }}</p>
+              <ul class="mt-5 grid gap-3">
+                <for each="point in section.points" key="point">
+                  <li class="flex gap-3 text-xs leading-6 text-ink/80"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-green"></span>{{ point }}</li>
+                </for>
+              </ul>
+            </section>
+          </for>
+        </article>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-[1280px] px-5 py-14 md:px-10 md:py-20 xl:px-16">
+      <div class="mb-7 flex items-end justify-between gap-5">
+        <div><p class="mb-3 text-[9px] font-bold tracking-[.18em] text-muted">DAVOMINI KASHF QILING</p><h2 class="font-editorial text-3xl font-medium">Yaqin atrofda</h2></div>
+        <a class="hidden text-xs font-semibold text-green hover:underline sm:inline" href="/#bekatlar">Barcha manzillar ↗</a>
+      </div>
+      <div class="grid gap-5 sm:grid-cols-3">
+        <for each="place in relatedPlaces" key="place.id">
+          <a class="group min-w-0" :href="'/bekatlar/' + place.slug">
+            <div class="relative h-48 overflow-hidden bg-green/10">
+              <Image :src="place.image" :alt="place.alt" width="800" height="600" fill sizes="(max-width: 640px) 100vw, 33vw" />
+            </div>
+            <div class="flex items-center justify-between gap-3 pt-3">
+              <h3 class="font-editorial text-lg group-hover:text-green">{{ place.name }}</h3><span class="text-green">↗</span>
+            </div>
+          </a>
+        </for>
+      </div>
+    </section>
+  </main>
+</template>

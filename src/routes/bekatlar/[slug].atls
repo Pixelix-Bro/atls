@@ -1,0 +1,27 @@
+<script>
+import { HttpError } from '@atssr/server'
+import places from '../../data/places.js'
+import SiteHeader from '../../components/SiteHeader.atls'
+import PlaceDetail from '../../components/PlaceDetail.atls'
+import SiteFooter from '../../components/SiteFooter.atls'
+
+export function entries() {
+  return places.slice(1).map(place => ({ slug: place.slug }))
+}
+
+export async function load({ params }) {
+  const place = places.find(item => item.slug === params.slug)
+  if (!place) throw new HttpError(404, 'Manzil topilmadi')
+  return { title: `${place.name} — Samarqand`, description: place.summary, place }
+}
+
+const props = defineProps()
+</script>
+
+<template>
+  <div class="min-h-screen bg-paper font-body text-ink">
+    <SiteHeader />
+    <main class="min-h-[70vh]"><PlaceDetail :place="props.data.place" /></main>
+    <SiteFooter />
+  </div>
+</template>
