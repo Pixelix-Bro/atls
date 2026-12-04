@@ -1,11 +1,16 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
   "functions": {
     "api/atssr.js": {
       "includeFiles": ".atssr/**,public/**,atls.config.mjs"
     }
   },
   "rewrites": [
+    {
+      "source": "/favicon.ico",
+      "destination": "/api/atssr?__atls_path=/favicon.png"
+    },
     {
       "source": "/(.*)",
       "destination": "/api/atssr?__atls_path=/$1"
