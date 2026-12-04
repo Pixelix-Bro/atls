@@ -3,7 +3,7 @@
   "buildCommand": "npm run build",
   "functions": {
     "api/atssr.js": {
-      "includeFiles": ".atssr/**,public/**,atls.config.mjs"
+      "includeFiles": "{.atssr/**,public/**,atls.config.mjs}"
     }
   },
   "rewrites": [
